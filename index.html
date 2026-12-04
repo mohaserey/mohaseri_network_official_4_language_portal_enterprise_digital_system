@@ -1371,6 +1371,200 @@
     </div>
   </div>
 
+  <!-- ==================== LOGIN MODAL ==================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-[#002147]">Mohaserei Network Login</h3>
+        <button type="button" onclick="closeLoginModal()" class="text-slate-500 hover:text-slate-900 font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleLogin(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Email or Member ID</label>
+          <input type="email" id="loginEmailInput" required value="director.hq@mohaserei.org" placeholder="name@mohaserei.org" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#002147]" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Password</label>
+          <input type="password" id="loginPasswordInput" required placeholder="••••••••" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#002147]" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Access Portal / Role</label>
+          <select id="loginRoleSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-[#002147]">
+            <option value="National HQ Executive (RBAC-ADMIN)">National HQ Executive (RBAC-ADMIN)</option>
+            <option value="Provincial Hub Coordinator (RBAC-PROV)">Provincial Hub Coordinator (RBAC-PROV)</option>
+            <option value="DMS &amp; Audit Reviewer (RBAC-AUDIT)">DMS &amp; Audit Reviewer (RBAC-AUDIT)</option>
+            <option value="Partner &amp; Member Portal (RBAC-MEMBER)">Partner &amp; Member Portal (RBAC-MEMBER)</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <label class="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer">
+            <input type="checkbox" id="loginRememberMe" class="rounded border-slate-300 text-[#002147]" />
+            <span>Remember session</span>
+          </label>
+          <button type="button" onclick="switchToRegisterModal()" class="font-bold text-[#002147] hover:underline cursor-pointer">
+            Create an account
+          </button>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#002147] hover:bg-[#003366] text-white font-extrabold cursor-pointer transition-colors">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== REGISTRATION MODAL ==================== -->
+  <div id="registerModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-[#002147]">Mohaserei Member Registration</h3>
+        <button type="button" onclick="closeRegisterModal()" class="text-slate-500 hover:text-slate-900 font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleRegister(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Full Name (Khmer / English)</label>
+          <input type="text" id="regFullNameInput" required placeholder="e.g., Sokha Chan / សុខា ចាន់" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#002147]" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Email Address</label>
+          <input type="email" id="regEmailInput" required placeholder="member@mohaserei.org" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#002147]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Province / Capital</label>
+            <select id="regProvinceSelect" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-[#002147]">
+              <option value="">Select Province...</option>
+              <option value="រាជធានីភ្នំពេញ">រាជធានីភ្នំពេញ (Phnom Penh)</option>
+              <option value="ខេត្តកណ្ដាល">ខេត្តកណ្ដាល (Kandal)</option>
+              <option value="ខេត្តសៀមរាប">ខេត្តសៀមរាប (Siem Reap)</option>
+              <option value="ខេត្តបាត់ដំបង">ខេត្តបាត់ដំបង (Battambang)</option>
+              <option value="ខេត្តព្រះសីហនុ">ខេត្តព្រះសីហនុ (Preah Sihanouk)</option>
+              <option value="ខេត្តកំពង់ចាម">ខេត្តកំពង់ចាម (Kampong Cham)</option>
+              <option value="ខេត្តត្បូងឃ្មុំ">ខេត្តត្បូងឃ្មុំ (Tboung Khmum)</option>
+              <option value="ខេត្តកំពង់ស្ពឺ">ខេត្តកំពង់ស្ពឺ (Kampong Speu)</option>
+              <option value="ខេត្តកំពង់ឆ្នាំង">ខេត្តកំពង់ឆ្នាំង (Kampong Chhnang)</option>
+              <option value="ខេត្តកំពង់ធំ">ខេត្តកំពង់ធំ (Kampong Thom)</option>
+              <option value="ខេត្តកំពត">ខេត្តកំពត (Kampot)</option>
+              <option value="ខេត្តកែប">ខេត្តកែប (Kep)</option>
+              <option value="ខេត្តតាកែវ">ខេត្តតាកែវ (Takeo)</option>
+              <option value="ខេត្តព្រៃវែង">ខេត្តព្រៃវែង (Prey Veng)</option>
+              <option value="ខេត្តស្វាយរៀង">ខេត្តស្វាយរៀង (Svay Rieng)</option>
+              <option value="ខេត្តពោធិ៍សាត់">ខេត្តពោធិ៍សាត់ (Pursat)</option>
+              <option value="ខេត្តបន្ទាយមានជ័យ">ខេត្តបន្ទាយមានជ័យ (Banteay Meanchey)</option>
+              <option value="ខេត្តប៉ៃលិន">ខេត្តប៉ៃលិន (Pailin)</option>
+              <option value="ខេត្តឧត្តរមានជ័យ">ខេត្តឧត្តរមានជ័យ (Oddar Meanchey)</option>
+              <option value="ខេត្តព្រះវិហារ">ខេត្តព្រះវិហារ (Preah Vihear)</option>
+              <option value="ខេត្តក្រចេះ">ខេត្តក្រចេះ (Kratie)</option>
+              <option value="ខេត្តស្ទឹងត្រែង">ខេត្តស្ទឹងត្រែង (Stung Treng)</option>
+              <option value="ខេត្តរតនគិរី">ខេត្តរតនគិរី (Ratanakiri)</option>
+              <option value="ខេត្តមណ្ឌលគិរី">ខេត្តមណ្ឌលគិរី (Mondulkiri)</option>
+              <option value="ខេត្តកោះកុង">ខេត្តកោះកុង (Koh Kong)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Account Tier</label>
+            <select id="regRoleSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold focus:outline-none focus:border-[#002147]">
+              <option value="Partner &amp; Member Portal (RBAC-MEMBER)">Member / Partner</option>
+              <option value="Provincial Hub Coordinator (RBAC-PROV)">Provincial Coordinator</option>
+              <option value="DMS &amp; Audit Reviewer (RBAC-AUDIT)">Audit Reviewer</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Password</label>
+            <input type="password" id="regPasswordInput" required minlength="6" placeholder="Min. 6 characters" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#002147]" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Confirm Password</label>
+            <input type="password" id="regConfirmPasswordInput" required minlength="6" placeholder="Re-enter password" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#002147]" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-slate-500">Already registered?</span>
+          <button type="button" onclick="switchToLoginModal()" class="font-bold text-[#002147] hover:underline cursor-pointer">
+            Back to Login
+          </button>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#002147] hover:bg-[#003366] text-white font-extrabold cursor-pointer transition-colors">
+          Complete Registration
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL HELPER SCRIPTS ==================== -->
+  <script>
+    function openLoginModal() {
+      document.getElementById('registerModal').classList.add('hidden');
+      document.getElementById('loginModal').classList.remove('hidden');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function openRegisterModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+      document.getElementById('registerModal').classList.remove('hidden');
+    }
+
+    function closeRegisterModal() {
+      document.getElementById('registerModal').classList.add('hidden');
+    }
+
+    function switchToRegisterModal() {
+      openRegisterModal();
+    }
+
+    function switchToLoginModal() {
+      openLoginModal();
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('loginEmailInput').value.trim();
+      const role = document.getElementById('loginRoleSelect').value;
+
+      localStorage.setItem('msn_active_user', JSON.stringify({ email, role, loggedInAt: new Date().toISOString() }));
+      closeLoginModal();
+      alert(`Signed in to Mohaserei Network as ${email}\nRole: ${role}`);
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('regFullNameInput').value.trim();
+      const email = document.getElementById('regEmailInput').value.trim();
+      const province = document.getElementById('regProvinceSelect').value;
+      const role = document.getElementById('regRoleSelect').value;
+      const password = document.getElementById('regPasswordInput').value;
+      const confirmPassword = document.getElementById('regConfirmPasswordInput').value;
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match. Please verify and try again.');
+        return;
+      }
+
+      const newMember = {
+        id: 'MSN-' + Date.now().toString().slice(-6),
+        fullName,
+        email,
+        province,
+        role,
+        registeredAt: new Date().toISOString()
+      };
+
+      const existing = JSON.parse(localStorage.getItem('msn_registered_members') || '[]');
+      existing.push(newMember);
+      localStorage.setItem('msn_registered_members', JSON.stringify(existing));
+
+      // Pre-fill login form and switch to Login modal
+      document.getElementById('loginEmailInput').value = email;
+      document.getElementById('loginRoleSelect').value = role;
+      alert(`Registration complete for ${fullName} (${newMember.id}) in ${province}.\nYou can now sign in.`);
+      switchToLoginModal();
+    }
+  </script>
+
   <!-- ===================================================================== -->
   <!-- MODAL 3: DMS DOCUMENT REGISTRATION MODAL                              -->
   <!-- ===================================================================== -->
